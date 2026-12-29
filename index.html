@@ -1,384 +1,559 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Key Generated | JgJeevan</title>
-    <style>
-        :root { --bg: #000000; --card: #121212; --text: #ffffff; --accent: #00ff88; --error: #ff4444; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#04070a">
+<title>Get Your Key | JgJeevan</title>
+<style>
+  :root{
+    --bg:#04070a;
+    --panel:#0a1410;
+    --panel2:#0d1c15;
+    --line:rgba(0,255,127,.18);
+    --accent:#00ff7f;
+    --accent-dim:#1c9c63;
+    --muted:#5c8f74;
+    --text:#eaf7f0;
+    --danger:#ff4d5e;
+    --danger-dim:#7a1622;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(0,255,127,.10), transparent 60%),
+      radial-gradient(700px 400px at 50% 110%, rgba(0,255,127,.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+    display:flex;justify-content:center;align-items:flex-start;
+    min-height:100vh;padding:28px 18px 24px;
+    overflow-x:hidden;
+  }
+  .container{width:100%;max-width:430px;text-align:center;animation:fade .5s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-        }
+  .header{margin-bottom:22px}
+  .logo{
+    width:82px;height:82px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--line);
+    background:radial-gradient(circle at 50% 30%, rgba(0,255,127,.16), rgba(0,0,0,.2));
+    box-shadow:0 0 40px rgba(0,255,127,.12);
+  }
+  .logo svg{width:38px;height:38px}
+  h1{font-size:27px;letter-spacing:.5px;font-weight:800}
+  h1 span{color:var(--accent)}
+  .subtitle{color:var(--muted);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin-top:6px}
 
-        .container {
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-            margin-top: 50px;
-        }
+  .view{animation:fade .35s ease both}
+  .hidden{display:none !important}
 
-        /* --- UI Visibility Controls --- */
-        #mainContainer { display: none; }
-        #bypassContainer { display: none; }
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:26px 22px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+  .card h2{font-size:19px;margin-bottom:10px;color:var(--accent);font-weight:700}
+  .card-p{color:#8fb3a2;font-size:13.5px;line-height:1.6}
 
-        .key-icon {
-            background: #1a1a1a;
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: -45px auto 15px;
-            border: 1px solid #333;
-            overflow: hidden;
-            box-shadow: 0 0 25px rgba(0, 255, 136, 0.1);
-            position: relative;
-            z-index: 10;
-        }
+  .features{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0}
+  .feature{
+    font-size:11.5px;color:#a9d8c1;padding:10px 6px;border-radius:12px;
+    border:1px solid rgba(0,255,127,.12);background:rgba(0,255,127,.045);
+    letter-spacing:.3px;
+  }
 
-        .key-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+  .btn{
+    width:100%;padding:16px;border:none;border-radius:16px;cursor:pointer;
+    background:linear-gradient(180deg,#19e886,#00c469);
+    color:#02150c;font-weight:800;font-size:15px;letter-spacing:1px;text-transform:uppercase;
+    box-shadow:0 10px 30px rgba(0,255,127,.22);
+    transition:transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+    font-family:inherit;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+  .btn-red{
+    background:linear-gradient(180deg,#ff5b6c,#d2213a);
+    color:#fff;box-shadow:0 10px 30px rgba(255,77,94,.2);
+  }
 
-        @media (min-width: 768px) {
-            .container { max-width: 450px; }
-            .key-icon { width: 110px; height: 110px; margin: -55px auto 20px; }
-        }
+  .ip-line{
+    margin-top:14px;font-size:11px;color:var(--muted);letter-spacing:.5px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;min-height:14px;
+  }
+  .ip-line.ok{color:#4fd79c}
+  .ip-line.err{color:#ff8c95}
 
-        h1 { font-size: 28px; font-weight: bold; margin-bottom: 8px; }
-        .subtitle { color: #888; font-size: 14px; margin-bottom: 30px; }
+  /* verifying */
+  .spinner{
+    width:64px;height:64px;margin:6px auto 20px;border-radius:50%;
+    border:3px solid rgba(0,255,127,.14);
+    border-top-color:var(--accent);
+    animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bar{height:6px;border-radius:99px;background:rgba(0,255,127,.10);overflow:hidden;margin-top:22px}
+  .bar-fill{
+    width:38%;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    animation:slide 1.5s ease-in-out infinite;
+  }
+  @keyframes slide{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+  .steps-mini{display:flex;justify-content:center;gap:8px;margin-top:18px}
+  .dot{width:7px;height:7px;border-radius:50%;background:rgba(0,255,127,.2);animation:pulse 1.2s infinite}
+  .dot:nth-child(2){animation-delay:.2s}
+  .dot:nth-child(3){animation-delay:.4s}
+  @keyframes pulse{0%,100%{background:rgba(0,255,127,.2)}50%{background:var(--accent)}}
 
-        .card {
-            background: var(--card);
-            border: 1px solid #222;
-            border-radius: 28px;
-            padding: 40px 30px 30px;
-            text-align: center;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
-            position: relative;
-        }
+  /* key */
+  .key-box{
+    margin:18px 0 6px;padding:20px 14px;border-radius:16px;
+    background:#020604;border:1px dashed rgba(0,255,127,.4);
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:16px;font-weight:700;letter-spacing:1.2px;color:var(--accent);
+    word-break:break-all;line-height:1.5;
+    box-shadow:inset 0 0 40px rgba(0,255,127,.06);
+  }
+  .meta{
+    display:flex;justify-content:space-between;gap:10px;margin:16px 0 20px;
+    font-size:11px;color:var(--muted);letter-spacing:.4px;
+  }
+  .meta div{flex:1;padding:10px 6px;border:1px solid rgba(0,255,127,.1);border-radius:12px;background:rgba(0,255,127,.03)}
+  .meta b{display:block;color:#c9f5df;font-weight:600;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
 
-        h2 { font-size: 22px; margin-bottom: 12px; color: var(--accent); font-weight: 700; }
-        .card-p { color: #999; font-size: 14px; line-height: 1.6; margin-bottom: 25px; }
+  /* bypass */
+  .error-icon{font-size:54px;margin-bottom:8px;filter:drop-shadow(0 0 18px rgba(255,77,94,.35))}
+  .error-title{font-size:24px;font-weight:800;color:var(--danger);letter-spacing:.5px;margin-bottom:10px}
+  .error-card{
+    background:linear-gradient(180deg,#1a0a0d,#120609);
+    border:1px solid rgba(255,77,94,.3);
+    border-radius:24px;padding:28px 22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.55), 0 0 60px rgba(255,77,94,.06);
+  }
+  .error-card p{color:#c98d95;font-size:13px;line-height:1.65;margin-bottom:22px}
+  .err-code{
+    display:inline-block;margin-bottom:16px;padding:5px 12px;border-radius:99px;
+    font-size:10px;letter-spacing:1.5px;color:#ff8c95;border:1px solid rgba(255,77,94,.3);
+    background:rgba(255,77,94,.08);font-family:ui-monospace,Menlo,Consolas,monospace;
+  }
 
-        .key-box {
-            background: #000;
-            padding: 22px;
-            border-radius: 18px;
-            border: 1px dashed var(--accent);
-            margin-bottom: 25px;
-            position: relative;
-            overflow: hidden;
-        }
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#0d1c15;border:1px solid var(--line);color:var(--accent);
+    padding:11px 18px;border-radius:99px;font-size:12.5px;
+    opacity:0;pointer-events:none;transition:.25s ease;z-index:99;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 
-        #finalKey {
-            color: var(--accent);
-            font-family: 'Courier New', monospace;
-            font-size: 19px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .status-line {
-            color: #666;
-            font-size: 12px;
-            margin-bottom: 18px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 18px;
-            background: #ffffff;
-            color: #000;
-            border: none;
-            border-radius: 16px;
-            font-size: 16px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .btn:hover:not(:disabled) {
-            transform: scale(1.03);
-            background: var(--accent);
-            box-shadow: 0 10px 20px rgba(0,255,136,0.2);
-        }
-
-        .btn:disabled {
-            opacity: 0.35;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .footer {
-            margin-top: 80px;
-            color: #333;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-
-        /* --- Bypass Detected screen --- */
-        .bypass-card {
-            background: #140808;
-            border: 1px solid var(--error);
-            border-radius: 28px;
-            padding: 40px 30px 30px;
-            text-align: center;
-            box-shadow: 0 0 60px rgba(255, 68, 68, 0.35), 0 15px 50px rgba(0,0,0,0.6);
-            position: relative;
-        }
-
-        .bypass-icon {
-            width: 85px;
-            height: 85px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: -45px auto 15px;
-            background: #1a0505;
-            border: 1px solid var(--error);
-            color: var(--error);
-            font-size: 40px;
-            font-weight: 900;
-            box-shadow: 0 0 25px rgba(255, 68, 68, 0.35);
-            position: relative;
-            z-index: 10;
-        }
-
-        .bypass-card h2 { color: var(--error); letter-spacing: 1px; }
-        .bypass-card .card-p { color: #b98a8a; }
-
-        .bypass-box {
-            background: #000;
-            padding: 22px;
-            border-radius: 18px;
-            border: 1px dashed var(--error);
-            margin-bottom: 25px;
-        }
-
-        #bypassCount {
-            color: var(--error);
-            font-family: 'Courier New', monospace;
-            font-size: 19px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .warn-line {
-            color: #6b3333;
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-    </style>
+  .footer{margin-top:22px;color:#2f5544;font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase}
+</style>
 </head>
 <body>
-
 <div class="container">
-    <div id="mainContainer">
-        <div class="key-icon">
-            <img src="./assets/logo.png" alt="UKM" onerror="this.style.display='none'">
-        </div>
 
-        <h1>Access Unlocked</h1>
-        <p class="subtitle">Your device-locked license key is ready.</p>
-
-        <div class="card">
-            <h2>Generation Success!</h2>
-            <p class="card-p">This key is locked to your device. Share it, and it won't work for others.</p>
-
-            <div class="key-box">
-                <span id="finalKey">SECURE FETCHING...</span>
-            </div>
-
-            <div class="status-line" id="statusLine">Please wait...</div>
-
-            <button class="btn" id="copyBtn" onclick="copyKey()" disabled>
-                COPY TO CLIPBOARD
-            </button>
-        </div>
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#00ff7f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 4 5v6c0 5 3.4 8.8 8 11 4.6-2.2 8-6 8-11V5l-8-3Z"/>
+        <path d="M9.2 12.2l2 2 3.8-4"/>
+      </svg>
     </div>
+    <h1>Jg<span>Jeevan</span></h1>
+    <p class="subtitle">Secure Key System</p>
+  </div>
 
-    <div id="bypassContainer">
-        <div class="bypass-card">
-            <div class="bypass-icon">!</div>
-            <h2>BYPASS DETECTED</h2>
-            <p class="card-p">You opened this link too early. Suspicious activity detected — the 40 second security check was not completed.</p>
+  <!-- STEP 0 : IDLE -->
+  <div id="viewIdle" class="view">
+    <div class="card">
+      <h2>Verification Required</h2>
+      <p class="card-p">Tap <b>GET KEY</b> to open the verification link. Once the step is completed, your key will be generated.</p>
 
-            <div class="bypass-box">
-                <span id="bypassCount">RESETTING...</span>
-            </div>
+      <div class="features">
+        <div class="feature">Valid for 6 hours</div>
+        <div class="feature">IP locked key</div>
+        <div class="feature">1 verification step</div>
+        <div class="feature">Auto rotating key</div>
+      </div>
 
-            <p class="warn-line">Key will be unlocked after the timer ends</p>
-        </div>
+      <button class="btn" id="getKeyBtn" disabled>GET KEY</button>
+      <div class="ip-line" id="ipHint">Checking network…</div>
     </div>
+  </div>
 
-    <div class="footer">JgJeevan SECURITY SYSTEM</div>
+  <!-- STEP 1 : VERIFYING -->
+  <div id="viewVerify" class="view hidden">
+    <div class="card">
+      <div class="spinner"></div>
+      <h2 id="verifyTitle">Verifying Session…</h2>
+      <p class="card-p" id="verifyText">Please keep this page open and do not refresh.</p>
+      <div class="bar"><div class="bar-fill"></div></div>
+      <div class="steps-mini"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+  </div>
+
+  <!-- STEP 2 : KEY -->
+  <div id="viewKey" class="view hidden">
+    <div class="card">
+      <h2>Access Unlocked</h2>
+      <p class="card-p">Your key is locked to your network. Sharing it will not work for others.</p>
+
+      <div class="key-box" id="finalKey">— — — —</div>
+
+      <div class="meta">
+        <div>VALIDITY<b id="keyValid">6 Hours</b></div>
+        <div>LOCKED TO<b id="keyIP">—</b></div>
+      </div>
+
+      <button class="btn" id="copyBtn">COPY KEY</button>
+    </div>
+  </div>
+
+  <!-- BYPASS -->
+  <div id="viewBypass" class="view hidden">
+    <div class="error-card">
+      <div class="error-icon">🚫</div>
+      <div class="error-title">Bypass Detected!</div>
+      <div class="err-code">SECURITY · LOCKDOWN</div>
+      <p>The verification step was skipped or accessed in an invalid way. Use the official <b>GET KEY</b> button and complete the link to generate a valid key.</p>
+      <button class="btn btn-red" id="retryBtn">TRY AGAIN FROM START</button>
+    </div>
+  </div>
+
+  <div class="footer">⚡ JgJeevan Key System v2 ⚡</div>
 </div>
 
+<div class="toast" id="toast">Copied!</div>
+
 <script>
-    /* ============================================================
-       40 SECOND LINK CHECK
-       First landing  : 40s countdown -> key unlocked
-       Re-entry < 40s : BYPASS DETECTED (key locked)
-       Re-entry >=40s : key unlocked directly
-       ============================================================ */
-    var WAIT_MS  = 40000;
-    var K_START  = 'jgj_visit_start';
-    var K_SEEN   = 'jgj_seen_once';
+(function(){
+  'use strict';
 
-    var keyReady = false;
-    var memoryStore = {};
+  /* ============ CONFIG ============ */
+  var CFG = {
+    BRAND: 'JgJeevan',
+    SHORTENER: 'https://earnlinks.in/3o2W1',   // <-- apna shortener link yahan badlo
+    WAIT_MS: 40000,                            // hidden wait after shortener (40 sec)
+    MIN_SHORTENER_MS: 9000,                    // shortener par itna time kam = bypass
+    KEY_VALID_HOURS: 6,
+    STATE_KEY: 'jg_keyflow_v2'
+  };
 
-    function storeSet(k, v) {
-        try { localStorage.setItem(k, String(v)); } catch (e) { memoryStore[k] = String(v); }
+  var VIEWS = ['viewIdle','viewVerify','viewKey','viewBypass'];
+  function $(id){ return document.getElementById(id); }
+  function show(id){
+    for (var i=0;i<VIEWS.length;i++){
+      $(VIEWS[i]).classList.toggle('hidden', VIEWS[i] !== id);
     }
+  }
 
-    function storeGet(k) {
-        try {
-            var v = localStorage.getItem(k);
-            if (v !== null) return v;
-        } catch (e) {}
-        return (k in memoryStore) ? memoryStore[k] : null;
-    }
+  var S = {
+    get: function(){ try { return JSON.parse(sessionStorage.getItem(CFG.STATE_KEY) || 'null'); } catch(e){ return null; } },
+    set: function(o){ try { sessionStorage.setItem(CFG.STATE_KEY, JSON.stringify(o)); } catch(e){} },
+    clear: function(){ try { sessionStorage.removeItem(CFG.STATE_KEY); } catch(e){} }
+  };
 
-    function showScreen(which) {
-        document.getElementById('mainContainer').style.display   = (which === 'main')   ? 'block' : 'none';
-        document.getElementById('bypassContainer').style.display = (which === 'bypass') ? 'block' : 'none';
-    }
+  var currentIP = null;
+  var popupWin = null;
+  var handled = false;
 
-    async function generateLockedKey() {
-        try {
-            const response = await fetch('https://api.ipify.org?format=json');
-            const data = await response.json();
-            const ip = data.ip;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
 
-            // Aaj ki Date (Daily expiry ke liye)
-            const day = Math.floor(Date.now() / 86400000);
-            const ipSeed = parseInt(ip.replace(/\./g, '').substring(0, 6));
-
-            // Seed: IP + Date + Year (Ye App se match hona chahiye)
-            let seed = ipSeed + day + 2026;
-
-            function rnd() {
-                var x = Math.sin(seed++) * 10000;
-                return Math.abs(x - Math.floor(x));
-            }
-
-            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let segments = [];
-            for (let i = 0; i < 4; i++) {
-                let s = "";
-                for (let j = 0; j < 4; j++) {
-                    let r = Math.floor(rnd() * chars.length);
-                    s += chars.charAt(r);
-                }
-                segments.push(s);
-            }
-
-            const finalKey = "JgJeevan-" + segments.join("-");
-            document.getElementById('finalKey').innerText = finalKey;
-        } catch (err) {
-            document.getElementById('finalKey').innerText = "CONNECT TO INTERNET";
-        }
-    }
-
-    function revealKey() {
-        if (keyReady) return;
-        keyReady = true;
-        showScreen('main');
-        document.getElementById('statusLine').innerText = 'Device verified. Generating key...';
-        document.getElementById('copyBtn').disabled = true;
-
-        generateLockedKey().then(function () {
-            document.getElementById('statusLine').innerText = 'Access granted.';
-            document.getElementById('copyBtn').disabled = false;
+  /* ============ IP ============ */
+  function fetchIP(){
+    var urls = [
+      'https://api.ipify.org?format=json',
+      'https://api.ipwho.is?format=json',
+      'https://ipapi.co/json/'
+    ];
+    var i = 0;
+    function next(){
+      if (i >= urls.length) return Promise.resolve(null);
+      var url = urls[i++];
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 7000) : null;
+      return fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (timer) clearTimeout(timer);
+          if (j && j.ip) return j.ip;
+          return next();
+        })
+        .catch(function(){
+          if (timer) clearTimeout(timer);
+          return next();
         });
     }
+    return next();
+  }
 
-    function runTimer(startAt, isBypass) {
-        function tick() {
-            var left = WAIT_MS - (Date.now() - startAt);
-            if (left > 0) {
-                var secs = Math.ceil(left / 1000);
-                if (isBypass) {
-                    showScreen('bypass');
-                    document.getElementById('bypassCount').innerText = 'KEY UNLOCK IN ' + secs + 'S';
-                } else {
-                    showScreen('main');
-                    document.getElementById('finalKey').innerText = 'LOCKED · ' + secs + 's';
-                    document.getElementById('statusLine').innerText = 'Security check running, please wait...';
-                    document.getElementById('copyBtn').disabled = true;
-                }
-                setTimeout(tick, 250);
-            } else {
-                revealKey();
-            }
-        }
-        tick();
+  /* ============ KEY GENERATION (IP + 6h bucket) ============ */
+  function hashStr(s){
+    var h = 2166136261 >>> 0;
+    for (var i=0;i<s.length;i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function makeKey(ip){
+    var bucket = Math.floor(Date.now() / (CFG.KEY_VALID_HOURS * 3600 * 1000));
+    var seed = hashStr(String(ip) + '|' + bucket + '|' + CFG.BRAND);
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var segs = [];
+    for (var i=0;i<4;i++){
+      var s = '';
+      for (var j=0;j<4;j++){
+        seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+        s += chars.charAt((seed >>> 16) % chars.length);
+      }
+      segs.push(s);
+    }
+    var prefix = CFG.BRAND.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return prefix + '-' + segs.join('-');
+  }
+
+  /* ============ BYPASS ============ */
+  function doBypass(){
+    handled = true;
+    S.clear();
+    show('viewBypass');
+  }
+
+  /* ============ VIEW HELPERS ============ */
+  function setVerify(mode){
+    if (mode === 'external'){
+      $('verifyTitle').textContent = 'Verification Link Opened';
+      $('verifyText').textContent = 'Complete the step in the opened tab, then come back here.';
+    } else {
+      $('verifyTitle').textContent = 'Verifying Session…';
+      $('verifyText').textContent = 'Please keep this page open and do not refresh.';
+    }
+  }
+
+  function finishKey(ip){
+    var st = S.get();
+    if (!st || st.stage !== 'counting'){ return doBypass(); }
+
+    var key = makeKey(ip || st.ip);
+    $('finalKey').textContent = key;
+    $('keyIP').textContent = st.ip;
+    $('keyValid').textContent = CFG.KEY_VALID_HOURS + ' Hours';
+    $('copyBtn').textContent = 'COPY KEY';
+
+    st.stage = 'key';
+    S.set(st);
+    show('viewKey');
+  }
+
+  /* ============ RETURN FROM SHORTENER ============ */
+  function handleReturn(){
+    if (handled) return;
+    var st = S.get();
+    if (!st || st.stage !== 'shortener') return;
+    handled = true;
+
+    var endAt = st.closedAt || Date.now();
+    var spent = endAt - st.openedAt;
+
+    // shortener skip / turant wapas = bypass
+    if (spent < CFG.MIN_SHORTENER_MS){
+      return doBypass();
     }
 
-    function initGate() {
-        var startStr = storeGet(K_START);
-        var seen     = storeGet(K_SEEN);
+    setVerify('verify');
+    show('viewVerify');
 
-        if (!seen || !startStr) {
-            // First landing on this link -> normal 40s countdown
-            var start = Date.now();
-            storeSet(K_START, start);
-            storeSet(K_SEEN, 1);
-            runTimer(start, false);
-            return;
+    fetchIP().then(function(ip){
+      if (!ip || ip !== st.ip){
+        return doBypass();
+      }
+      st.stage = 'counting';
+      st.returnAt = Date.now();
+      S.set(st);
+
+      setTimeout(function(){
+        var cur = S.get();
+        if (!cur || cur.stage !== 'counting'){ return doBypass(); }
+        if (Date.now() - cur.returnAt < CFG.WAIT_MS - 500){ return doBypass(); }
+        finishKey(cur.ip);
+      }, CFG.WAIT_MS);
+    });
+  }
+
+  function watchReturn(){
+    var tick = setInterval(function(){
+      var st = S.get();
+      if (!st || st.stage !== 'shortener'){ clearInterval(tick); return; }
+      if (popupWin && popupWin.closed && !st.closedAt){
+        st.closedAt = Date.now();
+        S.set(st);
+        clearInterval(tick);
+        if (document.visibilityState === 'visible'){
+          handleReturn();
         }
+      }
+    }, 500);
 
-        var elapsed = Date.now() - parseInt(startStr, 10);
-        if (isNaN(elapsed)) elapsed = WAIT_MS;
-
-        if (elapsed < WAIT_MS) {
-            // Came back too early -> BYPASS DETECTED
-            runTimer(parseInt(startStr, 10), true);
-        } else {
-            revealKey();
+    function onBack(){
+      if (document.visibilityState === 'visible'){
+        var st = S.get();
+        if (st && st.stage === 'shortener' && !handled){
+          clearInterval(tick);
+          handleReturn();
         }
+      }
+    }
+    document.addEventListener('visibilitychange', onBack);
+    window.addEventListener('focus', onBack);
+  }
+
+  /* ============ CLICK GET KEY ============ */
+  $('getKeyBtn').addEventListener('click', function(){
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'OPENING…';
+
+    function start(){
+      if (!currentIP){
+        btn.disabled = false;
+        btn.textContent = 'GET KEY';
+        $('ipHint').textContent = 'Network check failed. Check connection and try again.';
+        $('ipHint').className = 'ip-line err';
+        return;
+      }
+
+      var st = { stage:'shortener', mode:'popup', ip: currentIP, openedAt: Date.now() };
+      S.set(st);
+      handled = false;
+
+      var win = null;
+      try { win = window.open(CFG.SHORTENER, '_blank'); } catch(e){ win = null; }
+
+      if (!win){
+        // popup block hua -> same tab me kholo, user back karke aayega
+        st.mode = 'sametab';
+        S.set(st);
+        setVerify('external');
+        show('viewVerify');
+        window.location.href = CFG.SHORTENER;
+        return;
+      }
+
+      popupWin = win;
+      btn.textContent = 'GET KEY';
+      setVerify('external');
+      show('viewVerify');
+      watchReturn();
     }
 
-    function copyKey() {
-        if (!keyReady) return;
-        const keyText = document.getElementById('finalKey').innerText;
-        if (keyText.includes("SECURE") || keyText.includes("CONNECT") || keyText.includes("LOCKED")) return;
+    if (currentIP) { start(); }
+    else {
+      fetchIP().then(function(ip){
+        currentIP = ip;
+        start();
+      });
+    }
+  });
 
-        navigator.clipboard.writeText(keyText).then(() => {
-            const btn = document.getElementById('copyBtn');
-            btn.innerText = "COPIED SUCCESSFULLY! ✅";
-            btn.style.background = "#00ff88";
-            setTimeout(() => {
-                btn.innerText = "COPY TO CLIPBOARD";
-                btn.style.background = "#ffffff";
-            }, 2000);
-        });
+  /* ============ COPY ============ */
+  $('copyBtn').addEventListener('click', function(){
+    var btn = this;
+    var key = $('finalKey').textContent.trim();
+    if (!key || key.indexOf('—') === 0) return;
+
+    function done(){
+      btn.textContent = 'COPIED ✅';
+      toast('Key copied');
+      setTimeout(function(){ btn.textContent = 'COPY KEY'; }, 2000);
     }
 
-    window.onload = function() {
-        initGate();
-    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(key).then(done).catch(function(){
+        fallback();
+      });
+    } else {
+      fallback();
+    }
+
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = key;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ toast('Copy manually'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ============ RETRY ============ */
+  $('retryBtn').addEventListener('click', function(){
+    S.clear();
+    handled = false;
+    location.replace(location.pathname);
+  });
+
+  /* ============ INIT ============ */
+  function init(){
+    handled = false;
+
+    var qs = new URLSearchParams(location.search);
+    var suspicious = qs.has('key') || qs.has('bypass') || qs.has('skip') ||
+                     qs.has('source') || qs.has('token') || location.hash.length > 1;
+
+    if (suspicious){
+      return doBypass();
+    }
+
+    var st = S.get();
+
+    // same-tab shortener se wapas aaya
+    if (st && st.stage === 'shortener' && st.mode === 'sametab'){
+      return handleReturn();
+    }
+
+    // baaki koi bhi purani state = refresh -> starting se shuru
+    if (st){ S.clear(); }
+
+    show('viewIdle');
+    $('getKeyBtn').disabled = true;
+    $('getKeyBtn').textContent = 'GET KEY';
+    $('ipHint').textContent = 'Checking network…';
+    $('ipHint').className = 'ip-line';
+
+    fetchIP().then(function(ip){
+      currentIP = ip;
+      if (ip){
+        $('ipHint').textContent = 'Network locked · ' + ip;
+        $('ipHint').className = 'ip-line ok';
+      } else {
+        $('ipHint').textContent = 'Network check failed. Tap GET KEY to retry.';
+        $('ipHint').className = 'ip-line err';
+      }
+      $('getKeyBtn').disabled = false;
+    });
+  }
+
+  // bfcache se wapas aane par state refresh
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted){ location.reload(); }
+  });
+
+  init();
+})();
 </script>
 </body>
 </html>
